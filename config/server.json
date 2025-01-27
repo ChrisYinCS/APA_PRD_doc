@@ -1,0 +1,185 @@
+{
+  "logger": {
+    "version": 1,
+    "disable_existing_loggers": false,
+    "handlers": {
+      "console": {
+        "class": "logging.StreamHandler",
+        "level": "DEBUG",
+        "formatter": "simple",
+        "stream": "ext://sys.stdout"
+      },
+      "daily_file": {
+        "class": "logging.handlers.TimedRotatingFileHandler",
+        "filename": "logs/app_{ROLE}.log",
+        "when": "midnight",
+        "backupCount": 10,
+        "formatter": "default",
+        "encoding": "utf-8"
+      }
+    },
+    "formatters": {
+      "default": {
+        "format": "[%(asctime)s][%(levelname)s][%(name)s][line(%(lineno)d)-%(pathname)s]%(message)s"
+      },
+      "simple": {
+        "format": "[%(asctime)s][%(levelname)s]%(message)s"
+      }
+    },
+    "loggers": {
+      "console": {
+        "handlers": ["console"],
+        "level": "INFO",
+        "propagate": false
+      },
+      "uci": {
+        "handlers": ["daily_file"],
+        "level": "DEBUG",
+        "propagate": false
+      },
+      "uvicorn": {
+        "handlers": ["daily_file"],
+        "level": "INFO",
+        "propagate": false
+      },
+      "uvicorn.error": {
+        "handlers": ["console"],
+        "level": "INFO"
+      },
+      "uvicorn.access": {
+        "handlers": ["console"],
+        "level": "INFO",
+        "propagate": false
+      },
+      "apscheduler.executors.default": {
+        "handlers": ["console"],
+        "level": "INFO",
+        "propagate": false
+      }
+    }
+  },
+  "debugger": {
+    "enabled": false,
+    "listen_ip": "0.0.0.0",
+    "listen_port": 5678,
+    "break_on_start": true,
+    "properties": {
+      "subProcess": false
+    }
+  },
+  "crypto": {
+    "type": "sm",
+    "decrypt": {
+      "private_key": ""
+    },
+    "encrypt": {
+      "public_key": ""
+    },
+    "hash": {
+      "iterations": 10000
+    },
+    "signature": {
+      "private_key": ""
+    },
+    "verify": {
+      "public_key": ""
+    }
+  },
+  "metric": {
+    "includes": [],
+    "interval": 30,
+    "size": 1000
+  },
+  "host": "127.0.0.1",
+  "port": 8000,
+  "security": {
+    "headers": {
+      "response_headers": {
+        "X-Frame-Options": "SAMEORIGIN",
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+        "X-XSS-Protection": "1; mode=block",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin"
+      },
+      "valid_referrers": []
+    },
+    "anti_replay": {
+      ".*/commander.*": {
+        "signature_secret": "",
+        "timestamp_expire": 300,
+        "nonce": true
+      }
+    },
+    "csp": {
+      "headers": {}
+    },
+    "rate_limit": {
+      "request_amount": 12000,
+      "window_seconds": 60
+    },
+    "session": {
+      "expire": 3600
+    }
+  },
+  "uvicorn": {
+    "access_log": false,
+    "workers": 2,
+    "proxy_headers": true,
+    "date_header": true,
+    "limit_concurrency": null,
+    "limit_max_requests": null,
+    "timeout_keep_alive": 5,
+    "limit_client_header_size": 4096,
+    "limit_header_size": 8192,
+    "forwarded_allow_ips": null,
+    "root_path": "",
+    "websocket": {
+      "protocol": "auto",
+      "max_size": 16777216,
+      "max_queue": 1000,
+      "ping_interval": 15,
+      "ping_timeout": 30,
+      "per_message_deflate": true
+    },
+    "ssl": null
+  },
+  "is_production": true,
+  "exit_timeout": 10.0,
+  "multiprocessing": {
+    "address": {
+      "host": "127.0.0.1",
+      "port": 54321,
+      "authkey": "123456"
+    }
+  },
+  "database": {
+    "global": {
+      "url": {
+        "type": "mysql",
+        "library": "aiomysql",
+        "host": "192.168.10.69",
+        "port": 3306,
+        "user": "root",
+        "password": "INj4tN%mu]OI",
+        "db": "uci",
+        "query": {
+          "charset": "utf8mb4"
+        }
+      }
+    },
+    "default": {
+      "url": {
+        "type": "mysql",
+        "library": "aiomysql",
+        "host": "192.168.10.69",
+        "port": 3306,
+        "user": "root",
+        "password": "INj4tN%mu]OI",
+        "db": "uibot_global_{TENANT_ID}",
+        "query": {
+          "charset": "utf8mb4"
+        }
+      }
+    }
+  }
+}

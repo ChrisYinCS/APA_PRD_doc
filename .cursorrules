@@ -1,0 +1,50 @@
+# Python uci .cursorrules
+
+# Python uci 最佳实践
+uci_best_practices = [
+    "所有类名均使用LY开头",
+    "除LY开头外所有类名均使用大驼峰命名",
+    "所有函数名和变量名均使用小写并使用下划线连接",
+    "需要使用asyncio.create_task创建的异步任务均使用async_task_manager.create_task替代",
+    "所有类对外公开的事件均使用LYSyncEvent和LYAsyncEvent",
+    "所有数据对象均使用Pydantic模型",
+    "所有可能频繁输出的日志均使用debug级别",
+    "所有错误信息均使用error级别",
+    "虚方法均使用@abstractmethod装饰器",
+    "所有方法重写均使用@override装饰器",
+    "所有超时时间均使用float类型，单位为秒",
+    "可以对称处理的逻辑尽量对称处理，清理或停止过程使用逆序",
+    "所有主动抛出的异常尽可能使用LYError或其子类",
+    "所有接口请使用LYAbstract开头",
+    "所有接口类的基础实现请使用LYBase开头，可以是抽象类",
+    "除LYDataClass和Model类型外，所有类成员变量均使用__开头，并添加类型注解，对外使用属性公开",
+    "所有类变量使用ClassVar进行声明",
+    "使用__all__明确模块导出内容",
+    "类型注解优先使用内置类型",
+    "所有配置类均使用LYConfigModel作为基类",
+    "所有配置类均使用Field注解声明成员变量",
+]
+# 文件夹结构
+folder_structure = """
+    app/
+        base/
+        channel/
+        cli/
+        health/
+        http/
+        rpc/
+        security/
+        support/
+    core/
+        __init__.py
+        base/
+        metric/
+        plugin/
+        scheduler/
+"""
+# 其他说明
+additional_instructions = """
+    1. 为所有函数参数和返回值使用类型提示
+    2. 遵循PEP 8风格指南编写Python代码
+    3. SQLAlchemy使用2.0版本的新语法，并使用继承方式进行模型定义
+"""

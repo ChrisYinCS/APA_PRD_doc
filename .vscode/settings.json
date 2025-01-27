@@ -1,0 +1,51 @@
+{
+    "python.analysis.typeCheckingMode": "strict",
+    "cSpell.words": [
+        "aiohttp",
+        "Chunkable",
+        "debugpy",
+        "drivername",
+        "fastapi",
+        "getpid",
+        "inprogress",
+        "insertmanyvalues",
+        "keepalive",
+        "LYSM",
+        "LYSSL",
+        "PKCS",
+        "psutil",
+        "pydantic",
+        "redoc",
+        "sessionmaker",
+        "smcryptopy",
+        "sqlalchemy",
+        "subclasscheck",
+        "threadlocal",
+        "threadsafe",
+        "uvicorn"
+    ],
+    "i18n-ally.dirStructure": "auto",
+    "i18n-ally.extract.autoDetect": true,
+    "i18n-ally.extract.keyMaxLength": 128,
+    "i18n-ally.extract.keygenStyle": "camelCase",
+    "i18n-ally.keystyle": "nested",
+    "i18n-ally.namespace": true,
+    "i18n-ally.localesPaths": [
+        "uci/locale",
+        "server/*/locale"
+    ],
+    "i18n-ally.pathMatcher": "{locale}/{namespace}.json",
+    "i18n-ally.sourceLanguage": "zh-CN",
+    "i18n-ally.displayLanguage": "zh-CN",
+    "json.schemas": [
+        {
+            "fileMatch": ["config.json"],
+            "url": "./config.schema.json"
+        }
+    ],
+    "yaml.completion": true,
+    "yaml.validate": true,
+    "yaml.schemas": {
+        "./config.schema.json": "config.yaml",
+    }
+}

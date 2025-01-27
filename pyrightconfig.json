@@ -1,0 +1,10 @@
+{
+    "exclude": ["node_modules", "locale"],
+    "typeCheckingMode": "strict",
+    "reportUnusedImport": false,
+    "reportUnusedFunction": false,
+    "reportUnusedVariable": false,
+    "reportUnusedClass": false,
+    "reportMissingTypeStubs": "information",
+    "reportUnknownMemberType": "none",
+}

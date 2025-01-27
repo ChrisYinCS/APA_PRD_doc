@@ -1,0 +1,11 @@
+- LYWatcher：
+  - LYWatcherHandler：从watchdog的FileSystemEventHandler继承
+    - on_any_event：任意事件
+    - on_moved：文件移动
+    - on_created：文件创建
+    - on_deleted：文件删除
+    - on_modified：文件修改
+    - on_closed：文件关闭
+    - on_closed_no_write：文件关闭且不写
+    - on_opened：文件打开
+

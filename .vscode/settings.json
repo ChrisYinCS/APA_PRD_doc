@@ -2,7 +2,9 @@
     "python.analysis.typeCheckingMode": "strict",
     "cSpell.words": [
         "aiohttp",
+        "asyncclick",
         "Chunkable",
+        "CREAT",
         "debugpy",
         "drivername",
         "fastapi",
@@ -32,6 +34,7 @@
     "i18n-ally.namespace": true,
     "i18n-ally.localesPaths": [
         "uci/locale",
+        "uci/foundation/*/locale",
         "server/*/locale"
     ],
     "i18n-ally.pathMatcher": "{locale}/{namespace}.json",
@@ -39,13 +42,16 @@
     "i18n-ally.displayLanguage": "zh-CN",
     "json.schemas": [
         {
-            "fileMatch": ["config.json"],
-            "url": "./config.schema.json"
+            "fileMatch": [
+                "server.json"
+            ],
+            "url": "./.schema/server.json"
         }
     ],
     "yaml.completion": true,
     "yaml.validate": true,
     "yaml.schemas": {
-        "./config.schema.json": "config.yaml",
-    }
+        "./.schema/server.json": "server.yaml",
+    },
+    "cline.preferredLanguage": "Simplified Chinese - 简体中文",
 }

@@ -11,7 +11,7 @@
       },
       "daily_file": {
         "class": "logging.handlers.TimedRotatingFileHandler",
-        "filename": "logs/app_{ROLE}.log",
+        "filename": "{ROOT_DIR}/logs/{ROLE}.log",
         "when": "midnight",
         "backupCount": 10,
         "formatter": "default",
@@ -62,7 +62,7 @@
     "enabled": false,
     "listen_ip": "0.0.0.0",
     "listen_port": 5678,
-    "break_on_start": true,
+    "break_on_start": false,
     "properties": {
       "subProcess": false
     }
@@ -141,9 +141,10 @@
       "ping_timeout": 30,
       "per_message_deflate": true
     },
-    "ssl": null
+    "ssl": null,
+    "worker_ping_timeout": 3000.0
   },
-  "is_production": true,
+  "is_production": false,
   "exit_timeout": 10.0,
   "multiprocessing": {
     "address": {
@@ -154,30 +155,35 @@
   },
   "database": {
     "global": {
-      "url": {
-        "type": "mysql",
-        "library": "aiomysql",
-        "host": "192.168.10.69",
-        "port": 3306,
-        "user": "root",
-        "password": "INj4tN%mu]OI",
-        "db": "uci",
-        "query": {
-          "charset": "utf8mb4"
-        }
-      }
+      "url": "dm+dmPython://CAOXI:CAOXI@192.168.10.208:5236"
     },
     "default": {
-      "url": {
-        "type": "mysql",
-        "library": "aiomysql",
-        "host": "192.168.10.69",
-        "port": 3306,
-        "user": "root",
-        "password": "INj4tN%mu]OI",
-        "db": "uibot_global_{TENANT_ID}",
-        "query": {
-          "charset": "utf8mb4"
+      "url": "dm+dmPython://CAOXI:CAOXI@192.168.10.208:5236"
+    }
+  },
+  "trace": {
+    "enabled": false,
+    "sampler_ratio": 1.0,
+    "client": {
+      "excluded_urls": [
+        "/metrics"
+      ]
+    },
+    "server": {
+      "excluded_urls": [
+        "/metrics"
+      ],
+      "otlp": {
+        "http": {
+          "endpoint": "http://",
+          "compression": "gzip",
+          "certificate": {
+            "file": "",
+            "client_key_file": "",
+            "client_certificate_file": ""
+          },
+          "headers": {},
+          "timeout": 10
         }
       }
     }

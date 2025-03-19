@@ -1,0 +1,16 @@
+FROM python:3.12.9
+
+RUN mkdir /opt/host
+
+# {HOST}由CI进行格式化，格式化后应该为编译环境的host目录
+# 此host目录已将app按包配置规则整合至host/server中
+# app目录也已将前端资源包按配置规则整合至app/static中
+COPY {HOST} .
+
+WORKDIR /opt/host
+
+# uci的基础依赖必须先安装，否则无法执行--install-requirements
+RUN pip install -r /opt/host/uci/requirements.txt
+RUN python . --install-requirements
+
+ENTRYPOINT ["python", "."]

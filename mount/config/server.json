@@ -42,6 +42,11 @@
         "level": "INFO",
         "propagate": false
       },
+      "sqlalchemy.engine.Engine.database": {
+        "handlers": ["daily_file"],
+        "level": "INFO",
+        "propagate": false
+      },
       "uvicorn.error": {
         "handlers": ["console"],
         "level": "INFO"
@@ -59,12 +64,12 @@
     }
   },
   "debugger": {
-    "enabled": false,
+    "mode": "server",
     "listen_ip": "0.0.0.0",
-    "listen_port": 5678,
+    "listen_port": 11000,
     "break_on_start": false,
     "properties": {
-      "subProcess": false
+      "subProcess": true
     }
   },
   "crypto": {
@@ -90,7 +95,7 @@
     "interval": 30,
     "size": 1000
   },
-  "host": "127.0.0.1",
+  "host": "0.0.0.0",
   "port": 8000,
   "security": {
     "headers": {
@@ -149,16 +154,40 @@
   "multiprocessing": {
     "address": {
       "host": "127.0.0.1",
-      "port": 54321,
-      "authkey": "123456"
-    }
+      "port": 54321
+    },
+    "authkey": "123456"
   },
   "database": {
     "global": {
-      "url": "dm+dmPython://CAOXI:CAOXI@192.168.10.208:5236"
+      "url": {
+        "type": "mysql",
+        "library": "asyncmy",
+        "host": "localhost",
+        "port": 3306,
+        "user": "root",
+        "password": "123456",
+        "db": "uci_global",
+        "query": {
+          "charset": "utf8mb4"
+        }
+      },
+      "echo": true
     },
     "default": {
-      "url": "dm+dmPython://CAOXI:CAOXI@192.168.10.208:5236"
+      "url": {
+        "type": "mysql",
+        "library": "asyncmy",
+        "host": "localhost",
+        "port": 3306,
+        "user": "root",
+        "password": "123456",
+        "db": "uci_default",
+        "query": {
+          "charset": "utf8mb4"
+        }
+      },
+      "echo": false
     }
   },
   "trace": {
@@ -181,6 +210,27 @@
           "headers": {},
           "timeout": 10
         }
+      }
+    }
+  },
+  "task_chain": {
+    "task_parallel": {
+      "organization": {
+        "test1": 10
+      }
+    },
+    "chains": {
+      "test": {
+        "type": "sequence",
+        "timeout": 300,
+        "children": [
+          {
+            "app_name": "organization",
+            "name": "test1",
+            "type": "task",
+            "timeout": 10
+          }
+        ]
       }
     }
   }

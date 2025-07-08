@@ -20,11 +20,11 @@ def get_app_path_list(
         path = os.path.join(dir, folder)
         if not os.path.isdir(path):
             continue
-        file = os.path.join(path, "app.py")
+        file = os.path.join(path, "__init__.py")
         if os.path.exists(file):
             yield path
             continue
-        file = os.path.join(path, "app.pyc")
+        file = os.path.join(path, "__init__.pyc")
         if os.path.exists(file):
             yield path
             continue

@@ -1,5 +1,4 @@
 {
-    "python.analysis.typeCheckingMode": "strict",
     "cSpell.words": [
         "aiohttp",
         "asyncclick",
@@ -43,9 +42,21 @@
     "json.schemas": [
         {
             "fileMatch": [
-                "server.json"
+                "**/mount/config/server.json"
             ],
             "url": "./.schema/server.json"
+        },
+        {
+            "fileMatch": [
+                "tenant.json"
+            ],
+            "url": "./.schema/tenant.json"
+        },
+        {
+            "fileMatch": [
+                "organization.json"
+            ],
+            "url": "./.schema/organization.json"
         }
     ],
     "yaml.completion": true,
@@ -53,5 +64,8 @@
     "yaml.schemas": {
         "./.schema/server.json": "server.yaml",
     },
-    "cline.preferredLanguage": "Simplified Chinese - 简体中文",
+    "python.analysis.autoImportCompletions": false,
+    "markdown-preview-enhanced.plantumlJarPath": "E:\\plantuml-mit-1.2025.2.jar",
+    "plantuml.server": "https://www.plantuml.com/plantuml",
+    "markdown.extension.completion.enabled": true,
 }

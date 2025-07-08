@@ -72,6 +72,11 @@
       "subProcess": true
     }
   },
+  "builtin": {
+    "system_info": {
+      "enabled": true
+    }
+  },
   "crypto": {
     "type": "sm",
     "decrypt": {
@@ -104,9 +109,10 @@
         "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
         "X-XSS-Protection": "1; mode=block",
         "X-Content-Type-Options": "nosniff",
-        "Referrer-Policy": "strict-origin-when-cross-origin"
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Access-Control-Allow-Origin": "*"
       },
-      "valid_referrers": []
+      "valid_referrers": [".*localhost.*"]
     },
     "anti_replay": {
       ".*/commander.*": {

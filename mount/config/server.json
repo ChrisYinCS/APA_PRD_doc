@@ -44,7 +44,7 @@
       },
       "sqlalchemy.engine.Engine.database": {
         "handlers": ["daily_file"],
-        "level": "INFO",
+        "level": "ERROR",
         "propagate": false
       },
       "uvicorn.error": {
